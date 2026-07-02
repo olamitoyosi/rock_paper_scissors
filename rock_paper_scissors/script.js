@@ -1,54 +1,45 @@
 console.log("Hello World!");
 
-function getComputerChoice(){
-    return ["rock", "paper", "scissors"][Math.floor(Math.random() * 3)];
+const humanScore = 0;
+const computerScore = 0;
+
+const wins = {
+    rock: 'scissors',
+    paper: 'rock',
+    scissors: 'paper'
 }
 
-
-function getHumanChoice(){
-    let humanChoice = prompt("Enter rock, paper, or scissors");
-    if (!humanChoice) return null;
-    return humanChoice.toLowerCase();
+function getComputerChoice() {
+    const values = ['rock', 'paper', 'scissors'];
+    return values[Math.floor(Math.random() * values.length)];
 }
 
-let humanScore = 0;
-let computerScore = 0;
+function getHumanChoice() {
+    const inputs = prompt('input your choice');
+    return inputs.toLowerCase();
+}
 
-function playGame() {
+function playRound() {
+    const humanChoice = getHumanChoice();
+    const computerChoice = getComputerChoice();
 
-    function playRound(computerChoice, humanChoice){
+    console.log(`Your Choice: ${humanChoice}`);
+    console.log(`Computer Choice: ${computerChoice}`);
+
     if (humanChoice === computerChoice) {
-        return "It is a Tie";
+        return "It's a tie.";
     }
-
-    const wins = {
-        rock: 'scissors',
-        paper: 'rock',
-        scissors: 'paper'
-    };
-
-    if (
-        (humanChoice === "rock" && computerChoice === "scissors") ||
-        (humanChoice === "paper" && computerChoice === "rock") ||
-        (humanChoice === "scissors" && computerChoice === "paper")
-
-    ) { console.log("You Win");
+    if (wins[humanChoice] === computerChoice) {
         humanScore++;
-    }
+        return 'You win.'
+    } else {
+        humanScore++;
+        return "You win!"
 
-    else { console.log("You Lose");
         computerScore++;
+        return 'You lose.'
     }
 
-    console.log(`Score = ${humanScore} | ${computerScore}`);
-    console.log("________________________");
+console.log(playRound());
 
-}
-}
-if (humanScore > computerScore) {
-        console.log("Game Over: You won the entire game! 🎉");
-    } else if (computerScore > humanScore) {
-        console.log("Game Over: The computer won the game. 🤖");
-    }
-
-    playGame()
+console.log(`Final Scores -> You: ${humanScore} | Computer: ${computerScore}`);
