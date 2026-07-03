@@ -1,5 +1,7 @@
 console.log("Hello World!");
-
+const rockBtn = document.querySelector('#rock');
+const paperBtn = document.querySelector('#paper');
+const scissorsBtn = document.querySelector('#scissors');
 let humanScore = 0;
 let computerScore = 0;
 
@@ -14,13 +16,7 @@ function getComputerChoice() {
     return values[Math.floor(Math.random() * values.length)];
 }
 
-function getHumanChoice() {
-    const inputs = prompt('input your choice');
-    return inputs ? inputs.toLowerCase() : '';
-}
-
-function playRound() {
-    const humanChoice = getHumanChoice();
+function playRound(humanChoice) {
     const computerChoice = getComputerChoice();
 
     console.log(`Your Choice: ${humanChoice}`);
@@ -39,6 +35,24 @@ function playRound() {
     }
 }
 
-console.log(playRound());
+const but = document.querySelector('button');
+const div = document.createElement('div')
+div.textContent = `PlayerScore: ${humanScore} - ComputerScore: ${computerScore}`;
+document.body.append(div);
+but.addEventListener('click', () => {
+    const result = playRound();
+    div.textContent = `PlayerScore: ${humanScore} - ComputerScore: ${computerScore}`;
+    console.log(result);
+});
 
-console.log(`Final Scores -> You: ${humanScore} | Computer: ${computerScore}`);
+// Helper function to update the screen after a choice is made
+function handleButtonClick(choice) {
+    const result = playRound(choice);
+    div.textContent = `PlayerScore: ${humanScore} - ComputerScore: ${computerScore}`;
+    console.log(result);
+}
+
+// Assign click listeners directly passing the choice string
+rockBtn.addEventListener('click', () => handleButtonClick('rock'));
+paperBtn.addEventListener('click', () => handleButtonClick('paper'));
+scissorsBtn.addEventListener('click', () => handleButtonClick('scissors'));
